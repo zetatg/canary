@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>canary: has your password leaked?</title>
+  <meta name="description" content="Check if a password appeared in known data breaches without ever sending it.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>canary</h1>
+      <p>Has your password shown up in a data breach? Check it without ever sending it anywhere.</p>
+    </header>
+
+    <form id="form" class="card" autocomplete="off">
+      <label for="pw">Password</label>
+      <div class="field">
+        <input id="pw" type="password" spellcheck="false" autocapitalize="off" placeholder="Type a password to check">
+        <button id="toggle" type="button" aria-label="Show password">Show</button>
+      </div>
+      <button id="check" class="primary" type="submit" disabled>Check</button>
+
+      <div id="result" role="status" aria-live="polite" hidden>
+        <p id="verdict"></p>
+        <p id="sent" class="muted"></p>
+      </div>
+    </form>
+
+    <section class="card how">
+      <h2>How can it check without seeing it?</h2>
+      <ol>
+        <li>Your browser turns the password into a SHA-1 hash, a fixed 40-character fingerprint.</li>
+        <li>Only the <b>first 5 characters</b> of that hash are sent to <a href="https://haveibeenpwned.com/Passwords" target="_blank" rel="noopener">Have I Been Pwned</a>.</li>
+        <li>It replies with every leaked hash that starts the same way: hundreds of them, plus random padding.</li>
+        <li>Your browser looks for the rest of your hash in that list. The match happens here, on your device.</li>
+      </ol>
+      <p class="muted">The service never learns your password or even your full hash. This is called <i>k-anonymity</i>. Nothing is stored, logged or sent anywhere else.</p>
+    </section>
+
+    <section class="card">
+      <h2>Found in a breach?</h2>
+      <ul>
+        <li>Change it everywhere you used it, starting with email and banking.</li>
+        <li>Use a different, random password for every account, kept in a password manager. Need one? Try <a href="https://github.com/zetatg/haystack" target="_blank" rel="noopener">haystack</a>.</li>
+        <li>Turn on two-factor login with an authenticator app or passkey.</li>
+      </ul>
+    </section>
+
+    <footer class="muted">Breach data from <a href="https://haveibeenpwned.com/" target="_blank" rel="noopener">Have I Been Pwned</a> (CC BY 4.0).</footer>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
