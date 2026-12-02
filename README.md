@@ -8,7 +8,7 @@ canary checks passwords against more than a billion leaked ones from
 leave your device. It comes as a web page and a command-line tool, both with
 zero dependencies.
 
-**Live demo:** `https://zetatg.github.io/canary/`
+**Live demo:** https://zetatg.github.io/canary/
 
 ![canary screenshot](docs/screenshot.png)
 
